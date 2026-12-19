@@ -1,0 +1,20 @@
+name: First Workflow
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  first_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: linux command
+        run: |
+          echo "This is a Linux command"
+          ls -la
+          chmod +x demo.sh
+          ./demo.sh
+      - name: Run a one-line script
+        run: echo "Hello, World!"
