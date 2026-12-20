@@ -595,7 +595,8 @@ progress:indeterminate {
   background: #ECE8DE;
 }
 
-.btn-quiet[aria-pressed="true"] {
+.btn-quiet[aria-pressed="true"],
+.btn-quiet[aria-pressed="true"]:hover:not(:disabled) {
   background: var(--ink-primary);
   border-color: var(--ink-primary);
   color: #FFFFFF;
