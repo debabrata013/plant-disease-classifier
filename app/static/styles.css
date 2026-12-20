@@ -1036,11 +1036,7 @@ progress:indeterminate {
   .plate-controls .btn {
     width: 100%;
     white-space: nowrap;
-    padding: 0 12px;
-  }
-
-  #upload-btn {
-    grid-column: 1 / -1;
+    padding: 0 10px;
   }
 
   .telemetry-strip {
