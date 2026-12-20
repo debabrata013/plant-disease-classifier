@@ -1,0 +1,356 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-20T06:56:32Z",
+  "title": "Design System: Leaf Pathology Ledger",
+  "extensions": {
+    "colorMeta": {
+      "accent-brand": {
+        "role": "primary",
+        "displayName": "Deep Botanical Green",
+        "canonical": "#1E5631",
+        "tonalRamp": ["#041609", "#14301C", "#2B5236", "#447652", "#6C9D78", "#9CC3A5", "#C5E4CC", "#E0FAE6"]
+      },
+      "accent-brand-hover": {
+        "role": "primary",
+        "displayName": "Deep Forest Hover",
+        "canonical": "#153F23",
+        "tonalRamp": ["#07150B", "#192E1F", "#32503A", "#4D7457", "#749A7D", "#A2C1A9", "#CAE2CF", "#E4F8E8"]
+      },
+      "accent-tint": {
+        "role": "primary",
+        "displayName": "Chlorophyll Wash",
+        "canonical": "#E4EFE7",
+        "tonalRamp": ["#0F1310", "#252A27", "#434A45", "#636C65", "#89928B", "#B2B9B4", "#D7DCD8", "#EEF3F0"]
+      },
+      "bg-ground": {
+        "role": "neutral",
+        "displayName": "Cotton Rag Ground",
+        "canonical": "#F5F2EB",
+        "tonalRamp": ["#12110F", "#2A2926", "#494743", "#6B6963", "#918F89", "#B9B7B2", "#DCDAD7", "#F3F2EF"]
+      },
+      "bg-surface": {
+        "role": "neutral",
+        "displayName": "Specimen Plate White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#121212", "#292929", "#484848", "#696969", "#8F8F8F", "#B7B7B7", "#DBDBDB", "#F2F2F2"]
+      },
+      "bg-plate": {
+        "role": "neutral",
+        "displayName": "Recessed Rag Plate",
+        "canonical": "#F8F6F1",
+        "tonalRamp": ["#121110", "#2A2927", "#494844", "#6A6965", "#918F8B", "#B8B7B4", "#DCDBD8", "#F2F2EF"]
+      },
+      "bg-well": {
+        "role": "neutral",
+        "displayName": "Pressed Leaf Well",
+        "canonical": "#E8EDE6",
+        "tonalRamp": ["#111210", "#272A27", "#464944", "#666A65", "#8C918B", "#B5B8B4", "#D9DCD8", "#F0F2EF"]
+      },
+      "border-subtle": {
+        "role": "neutral",
+        "displayName": "Subtle Rag Rule",
+        "canonical": "#D7D2C6",
+        "tonalRamp": ["#13110E", "#2B2923", "#4B4740", "#6D695F", "#938F85", "#BAB7AF", "#DDDAD4", "#F4F2EC"]
+      },
+      "border-frame": {
+        "role": "neutral",
+        "displayName": "Ledger Frame Rule",
+        "canonical": "#C8C2B4",
+        "tonalRamp": ["#13110D", "#2B2922", "#4B473E", "#6D685D", "#948F83", "#BBB7AD", "#DEDAD3", "#F4F2EB"]
+      },
+      "border-rule": {
+        "role": "neutral",
+        "displayName": "Structural Ink Rule",
+        "canonical": "#16231C",
+        "tonalRamp": ["#0E1310", "#232B27", "#404B45", "#5F6D65", "#85938B", "#AFBBB4", "#D4DDD8", "#ECF4F0"]
+      },
+      "ink-primary": {
+        "role": "neutral",
+        "displayName": "Botanical Ink",
+        "canonical": "#16231C",
+        "tonalRamp": ["#0E1310", "#232B27", "#404B45", "#5F6D65", "#85938B", "#AFBBB4", "#D4DDD8", "#ECF4F0"]
+      },
+      "ink-secondary": {
+        "role": "neutral",
+        "displayName": "Moss Slate Ink",
+        "canonical": "#425247",
+        "tonalRamp": ["#0E130F", "#232B25", "#3F4B43", "#5E6D63", "#849489", "#AEBBB2", "#D4DED7", "#ECF4EE"]
+      },
+      "track-bg": {
+        "role": "neutral",
+        "displayName": "Progress Track Rag",
+        "canonical": "#E8E4DA",
+        "tonalRamp": ["#13110F", "#2A2924", "#4A4741", "#6C6961", "#928F87", "#BAB7B0", "#DDDAD5", "#F3F2ED"]
+      },
+      "quiet-hover": {
+        "role": "neutral",
+        "displayName": "Quiet Control Hover",
+        "canonical": "#ECE8DE",
+        "tonalRamp": ["#13110F", "#2A2924", "#4A4741", "#6C6961", "#928F87", "#BAB7B0", "#DDDAD5", "#F3F2ED"]
+      },
+      "selection-bg": {
+        "role": "neutral",
+        "displayName": "Sage Selection Wash",
+        "canonical": "#CEE3D4",
+        "tonalRamp": ["#0D130F", "#222C25", "#3E4B42", "#5D6E62", "#839488", "#ADBCB1", "#D3DED6", "#EBF5EE"]
+      },
+      "status-checking": {
+        "role": "neutral",
+        "displayName": "Checking Neutral Dot",
+        "canonical": "#6B7280",
+        "tonalRamp": ["#0F1216", "#252930", "#434852", "#636976", "#898F9C", "#B2B7C2", "#D6DBE3", "#EEF2F9"]
+      },
+      "state-healthy": {
+        "role": "semantic",
+        "displayName": "Healthy Foliage Green",
+        "canonical": "#1E5631",
+        "tonalRamp": ["#041609", "#14301C", "#2B5236", "#447652", "#6C9D78", "#9CC3A5", "#C5E4CC", "#E0FAE6"]
+      },
+      "state-healthy-bg": {
+        "role": "semantic",
+        "displayName": "Healthy Status Wash",
+        "canonical": "#ECFDF5",
+        "tonalRamp": ["#0E1311", "#232B27", "#404A46", "#5F6D66", "#85938D", "#AFBAB5", "#D4DDD9", "#ECF4F0"]
+      },
+      "state-healthy-border": {
+        "role": "semantic",
+        "displayName": "Healthy Status Rule",
+        "canonical": "#86EFAC",
+        "tonalRamp": ["#001708", "#003218", "#00572E", "#0C7D46", "#4AA46D", "#86CA9C", "#B5EAC5", "#D4FEE0"]
+      },
+      "state-warning": {
+        "role": "semantic",
+        "displayName": "Powdery Mildew Amber",
+        "canonical": "#B45309",
+        "tonalRamp": ["#220900", "#451B00", "#743200", "#A44C0A", "#CD7542", "#EDA47D", "#FFCFB6", "#FFEEE5"]
+      },
+      "state-warning-bg": {
+        "role": "semantic",
+        "displayName": "Warning Status Wash",
+        "canonical": "#FFFBEB",
+        "tonalRamp": ["#13120D", "#2B2922", "#4A483E", "#6C695C", "#938F82", "#BAB7AD", "#DDDBD2", "#F4F2EB"]
+      },
+      "state-warning-border": {
+        "role": "semantic",
+        "displayName": "Warning Status Rule",
+        "canonical": "#FCD34D",
+        "tonalRamp": ["#171100", "#332700", "#584500", "#7F6600", "#AD8B00", "#D0B563", "#EFDA9C", "#FFF1C9"]
+      },
+      "state-warning-ink": {
+        "role": "semantic",
+        "displayName": "Warning Callout Ink",
+        "canonical": "#78350F",
+        "tonalRamp": ["#210A01", "#411E0C", "#6A3920", "#965536", "#BE7D5E", "#E0A990", "#FCD0BC", "#FFEEE6"]
+      },
+      "state-alert": {
+        "role": "semantic",
+        "displayName": "Rust Disease Crimson",
+        "canonical": "#B91C1C",
+        "tonalRamp": ["#2A0001", "#530304", "#841815", "#B92E29", "#E35E53", "#FF968A", "#FFCDC6", "#FFEDEB"]
+      },
+      "state-alert-bg": {
+        "role": "semantic",
+        "displayName": "Alert Status Wash",
+        "canonical": "#FEF2F2",
+        "tonalRamp": ["#141111", "#2C2727", "#4D4646", "#706666", "#968C8C", "#BDB5B5", "#DFD9D9", "#F6F0F0"]
+      },
+      "state-alert-border": {
+        "role": "semantic",
+        "displayName": "Alert Status Rule",
+        "canonical": "#FCA5A5",
+        "tonalRamp": ["#220809", "#421B1C", "#6C3536", "#985152", "#C17878", "#E2A5A5", "#FECDCC", "#FFEDEC"]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Primary specimen workspace heading (2rem desktop, 1.5625rem mobile); paired with 2.125rem tabular verdict percentage."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Primary diagnostic verdict heading (1.625rem desktop, 1.4375rem mobile) and below-fold log title (1.3125rem)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Checklist group headings, architecture headings, and collapsible summary bar (1rem bold), plus 1.125rem brand lockup."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Document base text (1rem) and dense ledger summaries, checklists, table rows, and button copy (0.9375rem, max 65ch)."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Specimen serial tags, telemetry headers, status tags, API pills, table column heads, and captions (0.8125rem–0.875rem)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-subtle",
+        "value": "0 1px 2px rgba(22, 35, 28, 0.05)",
+        "purpose": "Restrained resting separation for white archival sheets (.plate, .ledger, .history-panel, .spec-panel) over cotton-rag paper."
+      }
+    ],
+    "motion": [
+      {
+        "name": "transition-surface",
+        "value": "background-color 180ms ease, border-color 180ms ease",
+        "purpose": "Specimen frame response when dragging an image file over .plate-frame."
+      },
+      {
+        "name": "transition-control",
+        "value": "background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease",
+        "purpose": "Action button and sample chip hover, toggle, and 1px active press feedback (reduced to 0.01ms under prefers-reduced-motion)."
+      },
+      {
+        "name": "transition-progress",
+        "value": "inline-size 220ms cubic-bezier(0.2, 0.8, 0.2, 1)",
+        "purpose": "Determinate native <progress> fill adjustment as softmax class probabilities render."
+      },
+      {
+        "name": "indeterminate-scan",
+        "value": "progress-bar-indeterminate 1.4s infinite linear",
+        "purpose": "Active specimen inference sweep inside .scan-overlay (slowed to 8s under prefers-reduced-motion)."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "980px"
+      },
+      {
+        "name": "container-max",
+        "value": "1380px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary specimen intake action (Select Image, Capture Leaf Frame) in Deep Botanical Green.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-primary\"><svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M10 13V4m0 0-3.5 3.5M10 4l3.5 3.5M4 13.5v1.25A1.25 1.25 0 0 0 5.25 16h9.5A1.25 1.25 0 0 0 16 14.75V13.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg><span>Select Image</span></button>",
+      "css": ".ds-btn { font-family: var(--font-sans, \"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); font-size: 0.9375rem; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: var(--radius-sm, 3px); border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease; } .ds-btn:active:not(:disabled) { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2.5px solid var(--accent-brand, #1E5631); outline-offset: 2px; } .ds-btn-primary { background: var(--accent-brand, #1E5631); border-color: var(--accent-brand, #1E5631); color: #FFFFFF; } .ds-btn-primary:hover:not(:disabled) { background: var(--accent-brand-hover, #153F23); border-color: var(--accent-brand-hover, #153F23); }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined botanical green action for live field camera capture.",
+      "html": "<button type=\"button\" class=\"ds-btn ds-btn-secondary\"><svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M3.5 6.75A1.25 1.25 0 0 1 4.75 5.5h2l1.1-1.5h4.3l1.1 1.5h2a1.25 1.25 0 0 1 1.25 1.25v8a1.25 1.25 0 0 1-1.25 1.25H4.75a1.25 1.25 0 0 1-1.25-1.25v-8Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\"/><circle cx=\"10\" cy=\"10.75\" r=\"2.75\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\"/></svg><span>Use Camera</span></button>",
+      "css": ".ds-btn { font-family: var(--font-sans, \"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); font-size: 0.9375rem; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: var(--radius-sm, 3px); border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease; } .ds-btn:active:not(:disabled) { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2.5px solid var(--accent-brand, #1E5631); outline-offset: 2px; } .ds-btn-secondary { background: var(--bg-surface, #FFFFFF); border-color: var(--accent-brand, #1E5631); color: var(--accent-brand, #1E5631); } .ds-btn-secondary:hover:not(:disabled) { background: var(--accent-tint, #E4EFE7); }"
+    },
+    {
+      "name": "Quiet Toggle Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Recessed neutral control (Clear, 224x224 View) that inverts to Botanical Ink when aria-pressed is true.",
+      "html": "<div class=\"ds-btn-row\"><button type=\"button\" class=\"ds-btn ds-btn-quiet\" aria-pressed=\"false\">224×224 View</button><button type=\"button\" class=\"ds-btn ds-btn-quiet\" aria-pressed=\"true\">224×224 Active</button></div>",
+      "css": ".ds-btn-row { display: flex; flex-wrap: wrap; gap: 10px; } .ds-btn { font-family: var(--font-sans, \"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); font-size: 0.9375rem; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: var(--radius-sm, 3px); border: 1px solid transparent; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease, transform 120ms ease; } .ds-btn:active:not(:disabled) { transform: translateY(1px); } .ds-btn:focus-visible { outline: 2.5px solid var(--accent-brand, #1E5631); outline-offset: 2px; } .ds-btn-quiet { background: var(--bg-plate, #F8F6F1); border-color: var(--border-frame, #C8C2B4); color: var(--ink-primary, #16231C); } .ds-btn-quiet:hover:not(:disabled) { background: #ECE8DE; } .ds-btn-quiet[aria-pressed=\"true\"], .ds-btn-quiet[aria-pressed=\"true\"]:hover:not(:disabled) { background: var(--ink-primary, #16231C); border-color: var(--ink-primary, #16231C); color: #FFFFFF; }"
+    },
+    {
+      "name": "Sample Specimen Chip",
+      "kind": "chip",
+      "refersTo": "sample-chip",
+      "description": "44px specimen selector pairing a 34x34 framed miniature with specimen title and chlorophyll active fill.",
+      "html": "<div class=\"ds-chip-row\"><button type=\"button\" class=\"ds-sample-btn\" aria-pressed=\"false\"><span class=\"ds-sample-thumb\" aria-hidden=\"true\"><svg viewBox=\"0 0 34 34\" width=\"24\" height=\"24\"><path d=\"M8 26C8 14 14 8 26 8C26 20 20 26 8 26Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\"/><path d=\"M8 26L19 15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><span>Healthy Linden</span></button><button type=\"button\" class=\"ds-sample-btn\" aria-pressed=\"true\"><span class=\"ds-sample-thumb\" aria-hidden=\"true\"><svg viewBox=\"0 0 34 34\" width=\"24\" height=\"24\"><path d=\"M8 26C8 14 14 8 26 8C26 20 20 26 8 26Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\"/><path d=\"M8 26L19 15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\"/></svg></span><span>Selected Specimen</span></button></div>",
+      "css": ".ds-chip-row { display: flex; flex-wrap: wrap; gap: 10px; } .ds-sample-btn { font-family: var(--font-sans, \"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); font-size: 0.875rem; font-weight: 600; min-height: 44px; padding: 4px 12px 4px 6px; background: var(--bg-plate, #F8F6F1); border: 1px solid var(--border-frame, #C8C2B4); border-radius: var(--radius-sm, 3px); color: var(--ink-primary, #16231C); display: inline-flex; align-items: center; gap: 8px; cursor: pointer; transition: border-color 150ms ease, background-color 150ms ease; } .ds-sample-btn:hover { background: var(--bg-surface, #FFFFFF); border-color: var(--accent-brand, #1E5631); } .ds-sample-btn[aria-pressed=\"true\"] { background: var(--accent-tint, #E4EFE7); border-color: var(--accent-brand, #1E5631); } .ds-sample-btn:focus-visible { outline: 2.5px solid var(--accent-brand, #1E5631); outline-offset: 2px; } .ds-sample-thumb { width: 34px; height: 34px; border-radius: 2px; border: 1px solid var(--border-subtle, #D7D2C6); background: var(--bg-well, #E8EDE6); color: var(--accent-brand, #1E5631); display: grid; place-items: center; flex-shrink: 0; }"
+    },
+    {
+      "name": "Classification Status Tag",
+      "kind": "chip",
+      "refersTo": "status-pill",
+      "description": "Semantic three-class status tags used in the session inspection log and live API pill.",
+      "html": "<div class=\"ds-tag-row\"><span class=\"ds-status-tag\" data-tone=\"normal\">Healthy Foliage</span><span class=\"ds-status-tag\" data-tone=\"warning\">Powdery Mildew</span><span class=\"ds-status-tag\" data-tone=\"alert\">Rust Disease</span></div>",
+      "css": ".ds-tag-row { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--font-sans, \"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); } .ds-status-tag { display: inline-block; padding: 3px 9px; border-radius: var(--radius-sm, 3px); font-size: 0.8125rem; font-weight: 700; border: 1px solid transparent; } .ds-status-tag[data-tone=\"normal\"] { background: var(--state-healthy-bg, #ECFDF5); border-color: var(--state-healthy-border, #86EFAC); color: var(--state-healthy, #1E5631); } .ds-status-tag[data-tone=\"warning\"] { background: var(--state-warning-bg, #FFFBEB); border-color: var(--state-warning-border, #FCD34D); color: var(--state-warning, #B45309); } .ds-status-tag[data-tone=\"alert\"] { background: var(--state-alert-bg, #FEF2F2); border-color: var(--state-alert-border, #FCA5A5); color: var(--state-alert, #B91C1C); }"
+    },
+    {
+      "name": "Uncertainty Callout",
+      "kind": "card",
+      "refersTo": "uncertainty-callout",
+      "description": "Full-border amber advisory displayed when top probability or class margin indicates uncertain capture.",
+      "html": "<div class=\"ds-uncertainty-note\"><svg viewBox=\"0 0 20 20\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path d=\"M10 3.2 17.5 16.5H2.5L10 3.2Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\"/><path d=\"M10 8v4m0 2.5h.01\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"/></svg><div><strong>Low confidence or close class margin.</strong> <span>Retake in diffuse daylight with a single leaf centered against a plain surface to verify.</span></div></div>",
+      "css": ".ds-uncertainty-note { font-family: var(--font-sans, \"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); background: var(--state-warning-bg, #FFFBEB); border: 1px solid var(--state-warning-border, #FCD34D); color: #78350F; padding: 12px 14px; border-radius: var(--radius-sm, 3px); display: flex; align-items: flex-start; gap: 10px; font-size: 0.875rem; line-height: 1.5; } .ds-uncertainty-note svg { flex-shrink: 0; margin-top: 2px; }"
+    },
+    {
+      "name": "Specimen Plate Frame",
+      "kind": "card",
+      "refersTo": "specimen-frame",
+      "description": "Recessed cotton-rag specimen frame anchored by 15px L-bracket registration ticks and botanical well.",
+      "html": "<div class=\"ds-plate-frame\"><span class=\"ds-tick ds-tl\" aria-hidden=\"true\"></span><span class=\"ds-tick ds-tr\" aria-hidden=\"true\"></span><span class=\"ds-tick ds-bl\" aria-hidden=\"true\"></span><span class=\"ds-tick ds-br\" aria-hidden=\"true\"></span><div class=\"ds-empty-view\"><div class=\"ds-placeholder\" aria-hidden=\"true\"><svg viewBox=\"0 0 64 64\" width=\"56\" height=\"56\"><path d=\"M16 48C16 27 28 15 48 15C48 35 36 48 16 48Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M16 48L36 28M28 36h9M24 40v-7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\"/></svg></div><p class=\"ds-empty-title\">Drop a leaf photograph here or paste from clipboard</p><p class=\"ds-empty-copy\">Supports JPG, PNG, and WebP up to 15 MB.</p></div></div>",
+      "css": ".ds-plate-frame { font-family: var(--font-sans, \"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); position: relative; min-height: 220px; background: var(--bg-plate, #F8F6F1); border: 1px solid var(--border-subtle, #D7D2C6); border-radius: var(--radius-sm, 3px); display: flex; align-items: center; justify-content: center; padding: 24px; transition: background-color 180ms ease, border-color 180ms ease; } .ds-plate-frame:hover { background: var(--accent-tint, #E4EFE7); border-color: var(--accent-brand, #1E5631); } .ds-tick { position: absolute; width: 15px; height: 15px; border-color: var(--accent-brand, #1E5631); border-style: solid; pointer-events: none; } .ds-tl { top: 12px; left: 12px; border-width: 2px 0 0 2px; } .ds-tr { top: 12px; right: 12px; border-width: 2px 2px 0 0; } .ds-bl { bottom: 12px; left: 12px; border-width: 0 0 2px 2px; } .ds-br { bottom: 12px; right: 12px; border-width: 0 2px 2px 0; } .ds-empty-view { text-align: center; max-width: 44ch; display: flex; flex-direction: column; align-items: center; gap: 10px; } .ds-placeholder { width: 84px; height: 84px; border: 1px solid var(--border-frame, #C8C2B4); background: var(--bg-well, #E8EDE6); color: var(--accent-brand, #1E5631); display: grid; place-items: center; border-radius: var(--radius-sm, 3px); } .ds-empty-title { margin: 0; font-size: 1.0625rem; font-weight: 700; color: var(--ink-primary, #16231C); } .ds-empty-copy { margin: 0; font-size: 0.9375rem; color: var(--ink-secondary, #425247); }"
+    },
+    {
+      "name": "Probability Progress Bar",
+      "kind": "custom",
+      "refersTo": "progress-track",
+      "description": "Ranked native <progress> bar readout with semantic class fill and tabular percentage alignment.",
+      "html": "<div class=\"ds-probabilities\"><div class=\"ds-prob-row\"><div class=\"ds-prob-head\"><span>Powdery_Mildew</span><span class=\"ds-prob-val\">55.3%</span></div><progress class=\"ds-prob-bar\" data-tone=\"warning\" max=\"100\" value=\"55.3\"></progress></div><div class=\"ds-prob-row\"><div class=\"ds-prob-head\"><span>Healthy</span><span class=\"ds-prob-val\">30.3%</span></div><progress class=\"ds-prob-bar\" data-tone=\"healthy\" max=\"100\" value=\"30.3\"></progress></div><div class=\"ds-prob-row\"><div class=\"ds-prob-head\"><span>Rust_Disease</span><span class=\"ds-prob-val\">14.4%</span></div><progress class=\"ds-prob-bar\" data-tone=\"alert\" max=\"100\" value=\"14.4\"></progress></div></div>",
+      "css": ".ds-probabilities { font-family: var(--font-sans, \"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); display: flex; flex-direction: column; gap: 14px; color: var(--ink-primary, #16231C); } .ds-prob-row { display: flex; flex-direction: column; gap: 6px; } .ds-prob-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.9375rem; font-weight: 600; } .ds-prob-val { font-variant-numeric: tabular-nums; font-weight: 700; } .ds-prob-bar { appearance: none; border: 0; overflow: clip; display: block; width: 100%; height: 9px; border-radius: var(--radius-sm, 3px); background: var(--track-bg, #E8E4DA); } .ds-prob-bar::-webkit-progress-bar { background: transparent; } .ds-prob-bar::-webkit-progress-value { background: var(--progress-fill, #1E5631); border-radius: var(--radius-sm, 3px); transition: inline-size 220ms cubic-bezier(0.2, 0.8, 0.2, 1); } .ds-prob-bar::-moz-progress-bar { background: var(--progress-fill, #1E5631); border-radius: var(--radius-sm, 3px); } .ds-prob-bar[data-tone=\"healthy\"] { --progress-fill: var(--state-healthy, #1E5631); } .ds-prob-bar[data-tone=\"warning\"] { --progress-fill: var(--state-warning, #B45309); } .ds-prob-bar[data-tone=\"alert\"] { --progress-fill: var(--state-alert, #B91C1C); }"
+    },
+    {
+      "name": "Top Utility Navigation",
+      "kind": "nav",
+      "refersTo": "topbar",
+      "description": "Daylight header bar pairing the botanical reticle lockup with model input spec and live API pill.",
+      "html": "<header class=\"ds-topbar\"><div class=\"ds-brand\"><svg class=\"ds-brand-mark\" viewBox=\"0 0 28 28\" width=\"24\" height=\"24\" aria-hidden=\"true\"><path d=\"M4 9V4h5M19 4h5v5M24 19v5h-5M9 24H4v-5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"square\"/><path d=\"M8.5 19.5c0-6.2 4.3-11 11-11 0 6.7-4.8 11-11 11Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linejoin=\"round\"/><path d=\"M8.5 19.5 14 14\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></svg><span>Leaf Pathology Ledger</span></div><div class=\"ds-meta\"><span>MobileNetV2 · 224×224 RGB</span><span class=\"ds-divider\" aria-hidden=\"true\"></span><span>3 Classes</span><span class=\"ds-api-pill\"><span class=\"ds-api-dot\" aria-hidden=\"true\"></span><span>Model Ready · onnxruntime</span></span></div></header>",
+      "css": ".ds-topbar { font-family: var(--font-sans, \"Source Sans 3\", -apple-system, BlinkMacSystemFont, \"Segoe UI\", sans-serif); background: var(--bg-ground, #F5F2EB); border-bottom: 1px solid var(--border-subtle, #D7D2C6); padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; } .ds-brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.125rem; letter-spacing: -0.01em; color: var(--ink-primary, #16231C); } .ds-brand-mark { color: var(--accent-brand, #1E5631); flex-shrink: 0; } .ds-meta { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 0.875rem; font-weight: 600; color: var(--ink-secondary, #425247); font-variant-numeric: tabular-nums; } .ds-divider { width: 1px; height: 14px; background: var(--border-frame, #C8C2B4); } .ds-api-pill { display: inline-flex; align-items: center; gap: 7px; padding: 4px 10px; border-radius: var(--radius-sm, 3px); border: 1px solid var(--state-healthy-border, #86EFAC); background: var(--state-healthy-bg, #ECFDF5); color: var(--state-healthy, #1E5631); font-size: 0.8125rem; } .ds-api-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--state-healthy, #1E5631); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Botanical Herbarium Specimen Ledger",
+    "overview": "Leaf Pathology Ledger is built as an outdoor-legible botanical field workbench rather than a dark cybernetic scanner or generic machine-learning demo. Its visual discipline comes from pressed-specimen herbarium plates paired with structured agricultural grading sheets: warm unmodulated cotton-rag paper holds flat daylight contrast without glare, while bright white archival plates frame real leaf photography beside calibrated three-class probability readouts (`Healthy`, `Powdery_Mildew`, `Rust_Disease`).\n\nDensity stays calm, purposeful, and tool-first. Controls avoid decorative hero chrome, gradients, glassmorphism, and rounded card stacks; instead, sharp `0px` plate edges, crisp hairline ink rules, corner registration brackets, and tabular numeric columns let growers and students evaluate true leaf color, verify the exact `224×224` RGB model crop, and read care guidance under open-sky daylight or classroom lighting.",
+    "keyCharacteristics": [
+      "Daylight-first unmodulated cotton-rag surfaces (`#F5F2EB`) with flat white specimen plates (`#FFFFFF`) so fungal discoloration on leaf photos stays color-accurate.",
+      "Single deep botanical green action voice (`#1E5631`) paired with strict semantic diagnosis tints (`#1E5631` Healthy, `#B45309` Powdery Mildew, `#B91C1C` Rust Disease).",
+      "Archival framing via `0px` outer plate corners, hairline rules (`1px` and `2px`), and `15px` L-bracket registration ticks around the specimen viewport.",
+      "Self-hosted `Source Sans 3` (`400–700`) with `tabular-nums` alignment across percentages, latencies, dimensions, and session logs.",
+      "Complete browser-surface integration (`color-scheme: light`, custom sage selection `#CEE3D4`, themed scrollbar, `2.5px` high-contrast focus outlines, and >= `44px` touch targets)."
+    ],
+    "rules": [
+      {
+        "name": "The Daylight Fidelity Rule",
+        "body": "Specimen backgrounds, frames, and page grounds stay flat and unmodulated without decorative gradients, vignettes, or color casts so leaf lesions and fungal mycelium render true to the photograph.",
+        "section": "colors"
+      },
+      {
+        "name": "The Semantic Restraint Rule",
+        "body": "Amber (#B45309) and crimson (#B91C1C) appear strictly on diagnostic readouts, probability bars, uncertainty/error callouts, and status tags—never as decorative chrome or general interactive button fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Ledger Rule",
+        "body": "Every numeric readout—topbar metadata, specimen serial IDs, 224×224 captions, verdict confidence percentages, probability bars, telemetry dimensions, latencies, and history tables—must enable tabular numerals (font-variant-numeric: tabular-nums) so columns align vertically during live updates.",
+        "section": "typography"
+      },
+      {
+        "name": "The Technical Inline Rule",
+        "body": "Monospace font stacks are reserved solely for literal code, model identifiers (1.00_224), tensor shapes (224×224×3), and formulas (x / 127.5 - 1.0) inside code tags, never as decorative styling for headings or UI labels.",
+        "section": "typography"
+      },
+      {
+        "name": "The Paper-Rule Depth Rule",
+        "body": "Hierarchy and containment come from 1px structural borders (#C8C2B4 / #D7D2C6), 2px dark divider rules (#16231C), and recessed paper tints (#F8F6F1), never from layered shadows or hover shadow inflation.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep all specimen grounds, frames, and plates flat and daylight-legible (`#F5F2EB`, `#FFFFFF`, `#F8F6F1`) so foliar discoloration remains perceptually accurate.",
+      "Do apply `font-variant-numeric: tabular-nums` to every confidence score, inference latency, pixel dimension, serial tag, and log row.",
+      "Do display all three classes (`Healthy`, `Powdery_Mildew`, `Rust_Disease`) ranked by confidence with non-color text labels and warning icons alongside semantic color coding.",
+      "Do maintain >= `44px` touch targets on primary, secondary, quiet, compact, and sample-chip controls with `2.5px` `#1E5631` `:focus-visible` outlines.",
+      "Do preserve `0px` corners on outer plates and the `224×224` model-input canvas, keeping `3px` radius strictly for controls, status chips, callouts, and progress bars."
+    ],
+    "donts": [
+      "Don't introduce dark-mode cybernetic backdrops, decorative gradients, glassmorphism blurs, or stacked elevation shadows that obscure outdoor legibility or alter leaf hues.",
+      "Don't add eyebrows/kickers above headings, hard offset neobrutalist shadows, one-sided accent bars on rounded callouts, or emoji/glyphs in place of `1.75px`-stroke inline SVGs.",
+      "Don't crop or round the `#tensor-canvas` (`224×224`) preview; the full square bilinear frame represents the exact tensor evaluated by MobileNetV2.",
+      "Don't invent benchmark accuracy claims, unverified agronomic certifications, or swap the canonical `0 = Healthy`, `1 = Powdery_Mildew`, `2 = Rust_Disease` class order.",
+      "Don't use monospace typography as decorative styling outside actual code, model backbone identifiers, or normalization expressions."
+    ]
+  }
+}

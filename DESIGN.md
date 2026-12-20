@@ -193,7 +193,7 @@ The palette anchors leaf photography against warm neutral paper and dark botanic
 ### Named Rules
 **The Daylight Fidelity Rule.** Specimen backgrounds, frames, and page grounds stay flat and unmodulated without decorative gradients, vignettes, or color casts so leaf lesions and fungal mycelium render true to the photograph.
 
-**The Semantic Restraint Rule.** Amber (`#B45309`) and crimson (`#B91C1C`) appear strictly on diagnostic readouts, probability bars, uncertainty/error callouts, and status tags—never as decorative chrome or general interactive button fills.
+**The Semantic Restraint Rule.** Amber (#B45309) and crimson (#B91C1C) appear strictly on diagnostic readouts, probability bars, uncertainty/error callouts, and status tags—never as decorative chrome or general interactive button fills.
 
 ## Typography
 
@@ -211,9 +211,9 @@ The palette anchors leaf photography against warm neutral paper and dark botanic
 - **Label** (`700` or `600`, `0.8125rem` / `13px` to `0.875rem` / `14px`, `line-height: 1.5`): Specimen serial tag (`0.8125rem`, `letter-spacing: 0.04em`), API pill, preview caption, telemetry keys, table headers, status tags, and footer notes (`0.8125rem`); topbar spec metadata, sample chip labels, compact buttons, and uncertainty callouts (`0.875rem`).
 
 ### Named Rules
-**The Tabular Ledger Rule.** Every numeric readout—topbar metadata, specimen serial IDs, `224×224` captions, verdict confidence percentages, probability bars, telemetry dimensions, latencies, and history tables—must enable `font-variant-numeric: tabular-nums` so columns align vertically during live updates.
+**The Tabular Ledger Rule.** Every numeric readout—topbar metadata, specimen serial IDs, 224×224 captions, verdict confidence percentages, probability bars, telemetry dimensions, latencies, and history tables—must enable tabular numerals (font-variant-numeric: tabular-nums) so columns align vertically during live updates.
 
-**The Technical Inline Rule.** Monospace font stacks are reserved solely for literal code, model identifiers (`1.00_224`), tensor shapes (`224×224×3`), and formulas (`x / 127.5 - 1.0`) inside `<code>`, never as decorative styling for headings or UI labels.
+**The Technical Inline Rule.** Monospace font stacks are reserved solely for literal code, model identifiers (1.00_224), tensor shapes (224×224×3), and formulas (x / 127.5 - 1.0) inside code tags, never as decorative styling for headings or UI labels.
 
 ## Layout
 
@@ -231,7 +231,7 @@ Depth is communicated through **tonal paper layering and crisp hairline borders*
 - **Subtle Ledger Lift** (`box-shadow: 0 1px 2px rgba(22, 35, 28, 0.05)`): Applied uniformly at rest to the four primary sheet containers (`.plate`, `.ledger`, `.history-panel`, `.spec-panel`) merely to crisp their `1px` frame edges against the cotton-rag ground.
 
 ### Named Rules
-**The Paper-Rule Depth Rule.** Hierarchy and containment come from `1px` structural borders (`#C8C2B4` / `#D7D2C6`), `2px` dark divider rules (`#16231C`), and recessed paper tints (`#F8F6F1`), never from layered shadows or hover shadow inflation.
+**The Paper-Rule Depth Rule.** Hierarchy and containment come from 1px structural borders (#C8C2B4 / #D7D2C6), 2px dark divider rules (#16231C), and recessed paper tints (#F8F6F1), never from layered shadows or hover shadow inflation.
 
 ## Shapes
 
