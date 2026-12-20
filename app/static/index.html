@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaf Pathology Ledger — Plant Leaf Diagnostic</title>
+  <meta name="description" content="Inspect plant leaf photographs using a custom MobileNetV2 224x224 classifier to detect Healthy foliage, Powdery Mildew, and Rust Disease.">
+  <meta name="theme-color" content="#F5F2EB">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%231E5631'/%3E%3Cpath d='M9 23C9 14 14 9 23 9C23 18 18 23 9 23Z' fill='none' stroke='%23F5F2EB' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cpath d='M9 23L17 15' stroke='%23F5F2EB' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-workspace">Skip to inspection workspace</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+          <path d="M4 9V4h5M19 4h5v5M24 19v5h-5M9 24H4v-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="square"/>
+          <path d="M8.5 19.5c0-6.2 4.3-11 11-11 0 6.7-4.8 11-11 11Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+          <path d="M8.5 19.5 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Leaf Pathology Ledger</span>
+      </div>
+      <div class="topbar-meta">
+        <span class="meta-item">MobileNetV2 · 224×224 RGB</span>
+        <span class="meta-divider" aria-hidden="true"></span>
+        <span class="meta-item">3 Classes</span>
+        <span class="meta-divider" aria-hidden="true"></span>
+        <span class="api-pill" id="api-status" role="status" data-status="checking">
+          <span class="api-dot" aria-hidden="true"></span>
+          <span id="api-status-text">Checking API</span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-workspace" class="workspace">
+    <div class="workspace-grid">
+      <section class="plate" aria-labelledby="intake-heading">
+        <div class="plate-head">
+          <h1 id="intake-heading">Inspect a leaf specimen for disease signs</h1>
+          <span class="plate-serial" id="specimen-tag">READY</span>
+        </div>
+
+        <div class="plate-frame" id="drop-zone" data-mode="empty">
+          <span class="tick tl" aria-hidden="true"></span>
+          <span class="tick tr" aria-hidden="true"></span>
+          <span class="tick bl" aria-hidden="true"></span>
+          <span class="tick br" aria-hidden="true"></span>
+
+          <div class="empty-view" id="empty-view">
+            <div class="specimen-placeholder" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="56" height="56">
+                <path d="M16 48C16 27 28 15 48 15C48 35 36 48 16 48Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <path d="M16 48L36 28M28 36h9M24 40v-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <p class="empty-title">Drop a leaf photograph here or paste from clipboard</p>
+            <p class="empty-copy">Supports JPG, PNG, and WebP up to 15 MB. Images are resized to 224×224 RGB and normalized to [-1, 1] before classification.</p>
+          </div>
+
+          <div class="preview-view" id="preview-view" hidden>
+            <img id="preview-img" alt="Uploaded leaf specimen preview">
+            <canvas id="tensor-canvas" width="224" height="224" hidden aria-label="224 by 224 RGB model input preview"></canvas>
+            <div class="preview-caption" id="preview-caption">Original Frame</div>
+          </div>
+
+          <div class="camera-view" id="camera-view" hidden>
+            <video id="camera-video" autoplay playsinline muted></video>
+            <div class="camera-actions">
+              <button type="button" id="capture-btn" class="btn btn-primary">Capture Leaf Frame</button>
+              <button type="button" id="cancel-camera-btn" class="btn btn-secondary">Cancel</button>
+            </div>
+          </div>
+
+          <div class="scan-overlay" id="scan-overlay" hidden>
+            <div class="scan-card" role="status" aria-live="polite">
+              <span class="scan-label">Analyzing 224×224 RGB specimen…</span>
+              <progress class="scan-progress" aria-label="Model inference progress"></progress>
+            </div>
+          </div>
+        </div>
+
+        <div class="error-banner" id="error-banner" role="alert" hidden>
+          <span class="error-text" id="error-text"></span>
+          <button type="button" id="dismiss-error-btn" class="btn-inline">Dismiss</button>
+        </div>
+
+        <div class="plate-controls">
+          <input id="file-input" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" class="visually-hidden">
+          <input id="camera-file-input" type="file" accept="image/*" capture="environment" class="visually-hidden">
+          <button type="button" id="upload-btn" class="btn btn-primary">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path d="M10 13V4m0 0-3.5 3.5M10 4l3.5 3.5M4 13.5v1.25A1.25 1.25 0 0 0 5.25 16h9.5A1.25 1.25 0 0 0 16 14.75V13.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Select Leaf Image
+          </button>
+          <button type="button" id="camera-btn" class="btn btn-secondary">
+            <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+              <path d="M3.5 6.75A1.25 1.25 0 0 1 4.75 5.5h2l1.1-1.5h4.3l1.1 1.5h2a1.25 1.25 0 0 1 1.25 1.25v8a1.25 1.25 0 0 1-1.25 1.25H4.75a1.25 1.25 0 0 1-1.25-1.25v-8Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+              <circle cx="10" cy="10.75" r="2.75" fill="none" stroke="currentColor" stroke-width="1.75"/>
+            </svg>
+            Use Camera
+          </button>
+          <button type="button" id="tensor-toggle-btn" class="btn btn-quiet" aria-pressed="false" disabled>224×224 Input View</button>
+          <button type="button" id="clear-btn" class="btn btn-quiet" disabled>Clear</button>
+        </div>
+
+        <div class="samples-bar" aria-labelledby="samples-label">
+          <span class="samples-label" id="samples-label">Sample Specimens</span>
+          <div class="samples-list">
+            <button type="button" class="sample-btn" data-sample="/samples/sample-healthy.jpg" data-name="Healthy Linden Leaf">
+              <img src="/samples/sample-healthy.jpg" alt="" width="34" height="34">
+              <span>Healthy Linden</span>
+            </button>
+            <button type="button" class="sample-btn" data-sample="/samples/sample-powdery.jpg" data-name="Powdery Mildew Leaf">
+              <img src="/samples/sample-powdery.jpg" alt="" width="34" height="34">
+              <span>Powdery Mildew</span>
+            </button>
+            <button type="button" class="sample-btn" data-sample="/samples/sample-rust.jpg" data-name="Soybean Leaf Rust">
+              <img src="/samples/sample-rust.jpg" alt="" width="34" height="34">
+              <span>Soybean Rust</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="ledger" aria-labelledby="verdict-heading" aria-live="polite">
+        <div class="verdict-header" id="verdict-header" data-state="empty">
+          <div class="verdict-copy">
+            <h2 id="verdict-heading">Awaiting Leaf Specimen</h2>
+            <p class="verdict-summary" id="verdict-summary">Choose a leaf image or test specimen on the left to run three-class classification.</p>
+          </div>
+          <div class="verdict-score-wrap">
+            <div class="verdict-score" id="verdict-score">—</div>
+            <div class="verdict-badge" id="verdict-badge" hidden></div>
+          </div>
+        </div>
+
+        <div class="uncertainty-note" id="uncertainty-note" hidden>
+          <svg viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M10 3.2 17.5 16.5H2.5L10 3.2Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+            <path d="M10 8v4m0 2.5h.01" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+          <div>
+            <strong>Low confidence or close class margin.</strong>
+            <span>Retake in diffuse daylight with a single leaf centered against a plain surface to verify.</span>
+          </div>
+        </div>
+
+        <div class="probabilities" id="probability-list">
+          <div class="prob-row" data-class="Healthy">
+            <div class="prob-head">
+              <label for="prog-Healthy">Healthy</label>
+              <span class="prob-value" id="val-Healthy">—</span>
+            </div>
+            <progress id="prog-Healthy" class="prob-bar" data-tone="healthy" max="100" value="0"></progress>
+          </div>
+          <div class="prob-row" data-class="Powdery_Mildew">
+            <div class="prob-head">
+              <label for="prog-Powdery_Mildew">Powdery_Mildew</label>
+              <span class="prob-value" id="val-Powdery_Mildew">—</span>
+            </div>
+            <progress id="prog-Powdery_Mildew" class="prob-bar" data-tone="warning" max="100" value="0"></progress>
+          </div>
+          <div class="prob-row" data-class="Rust_Disease">
+            <div class="prob-head">
+              <label for="prog-Rust_Disease">Rust_Disease</label>
+              <span class="prob-value" id="val-Rust_Disease">—</span>
+            </div>
+            <progress id="prog-Rust_Disease" class="prob-bar" data-tone="alert" max="100" value="0"></progress>
+          </div>
+        </div>
+
+        <dl class="telemetry-strip">
+          <div class="telemetry-cell">
+            <dt>Source Frame</dt>
+            <dd id="meta-source">—</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>Tensor Input</dt>
+            <dd id="meta-tensor">224×224×3 [-1, 1]</dd>
+          </div>
+          <div class="telemetry-cell">
+            <dt>Inference Time</dt>
+            <dd id="meta-latency">—</dd>
+          </div>
+        </dl>
+
+        <div class="care-panel">
+          <div class="care-group">
+            <h3>Visual Signs to Confirm</h3>
+            <ul id="visual-checks-list">
+              <li>Frame one leaf clearly in focus so veins, spots, or powdery patches fill most of the square crop.</li>
+              <li>Avoid harsh midday glare or deep shadows that mimic fungal discoloration.</li>
+            </ul>
+          </div>
+          <div class="care-group">
+            <h3>Field Care Guidance</h3>
+            <ul id="care-actions-list">
+              <li>Upload a fresh image or capture from your phone camera to generate tailored diagnosis actions.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="below-fold">
+      <section class="history-panel" aria-labelledby="history-heading">
+        <div class="panel-head">
+          <h2 id="history-heading">Session Inspection Log</h2>
+          <button type="button" id="clear-history-btn" class="btn btn-quiet btn-compact" disabled>Clear Log</button>
+        </div>
+        <p class="history-empty" id="history-empty">No inspections recorded in this session yet. Analyze a leaf photo or sample above to log predictions here.</p>
+        <div class="table-scroll" id="history-table-wrap" hidden>
+          <table class="history-table">
+            <thead>
+              <tr>
+                <th scope="col">ID</th>
+                <th scope="col">Specimen</th>
+                <th scope="col">Classification</th>
+                <th scope="col">Confidence</th>
+                <th scope="col">Latency</th>
+                <th scope="col">Action</th>
+              </tr>
+            </thead>
+            <tbody id="history-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="spec-panel" aria-label="Model architecture and preprocessing reference">
+        <details class="spec-details">
+          <summary>Model Pipeline &amp; Architecture Notes (MobileNetV2)</summary>
+          <div class="spec-grid">
+            <div class="spec-item">
+              <h3>Backbone &amp; Transfer Learning</h3>
+              <p>MobileNetV2 (<code>1.00_224</code>, 2.27M parameters) pretrained on ImageNet extracts leaf edges, chlorotic halos, powdery mycelium textures, and rust pustules.</p>
+            </div>
+            <div class="spec-item">
+              <h3>Input &amp; Normalization</h3>
+              <p>Every uploaded image is EXIF-oriented, converted to RGB, bilinearly resized to <code>224×224×3</code>, and scaled internally via <code>x / 127.5 - 1.0</code> into <code>[-1, 1]</code>.</p>
+            </div>
+            <div class="spec-item">
+              <h3>Classifier Head &amp; Parity</h3>
+              <p>GlobalAveragePooling2D + Dropout (0.2) + Dense (3 units, Softmax) outputs calibrated probabilities across <code>Healthy</code>, <code>Powdery_Mildew</code>, and <code>Rust_Disease</code> via ONNX Runtime verified 1:1 against <code>plant_disease_mobilenetv2.keras</code>.</p>
+            </div>
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>plant.dehi.me · MobileNetV2 Leaf Classifier (Healthy · Powdery_Mildew · Rust_Disease)</span>
+      <span>Sample leaf photographs via Wikimedia Commons (CC BY-SA / CC BY / Public Domain)</span>
+    </div>
+  </footer>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

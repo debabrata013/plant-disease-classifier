@@ -1,0 +1,10 @@
+.git
+.impeccable
+*.keras
+__pycache__
+*.pyc
+.DS_Store
+demo.sh
+test_directory
+PRODUCT.md
+DESIGN.md

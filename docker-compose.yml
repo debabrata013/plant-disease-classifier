@@ -1,0 +1,11 @@
+services:
+  plant-diagnostic:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: plant-diagnostic
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8010:8000"
+    mem_limit: 384m
+    cpus: 1.5
