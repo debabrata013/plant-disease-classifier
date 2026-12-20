@@ -6,7 +6,7 @@
   const dropZone = document.getElementById("drop-zone");
   const emptyView = document.getElementById("empty-view");
   const previewView = document.getElementById("preview-view");
-  const previewImg = document.getElementById("preview-img");
+  const previewStage = document.getElementById("preview-stage");
   const tensorCanvas = document.getElementById("tensor-canvas");
   const previewCaption = document.getElementById("preview-caption");
   const cameraView = document.getElementById("camera-view");
@@ -48,6 +48,7 @@
   const MAX_BYTES = 15 * 1024 * 1024;
   let activeStream = null;
   let activeObjectUrl = null;
+  let previewImg = null;
   let showTensorView = false;
   let sessionCount = 0;
   const historyItems = [];
@@ -87,7 +88,7 @@
 
   function updatePreviewToggle() {
     tensorToggleBtn.setAttribute("aria-pressed", String(showTensorView));
-    previewImg.hidden = showTensorView;
+    previewStage.hidden = showTensorView;
     tensorCanvas.hidden = !showTensorView;
     previewCaption.textContent = showTensorView
       ? "Model Input Frame · 224×224 RGB normalized to [-1, 1]"
@@ -141,7 +142,8 @@
       URL.revokeObjectURL(activeObjectUrl);
       activeObjectUrl = null;
     }
-    previewImg.removeAttribute("src");
+    previewStage.replaceChildren();
+    previewImg = null;
     showTensorView = false;
     updatePreviewToggle();
     tensorToggleBtn.disabled = true;
@@ -266,11 +268,16 @@
   function loadPreviewFromUrl(url, label) {
     stopCamera();
     showMode("preview");
-    previewImg.onload = () => {
-      drawTensorPreview(previewImg);
+    const img = document.createElement("img");
+    img.id = "preview-img";
+    img.alt = `Leaf specimen preview: ${label}`;
+    img.onload = () => {
+      drawTensorPreview(img);
       updatePreviewToggle();
     };
-    previewImg.src = url;
+    img.src = url;
+    previewImg = img;
+    previewStage.replaceChildren(img);
     specimenTag.textContent = label;
     tensorToggleBtn.disabled = false;
     clearBtn.disabled = false;
@@ -431,7 +438,7 @@
   captureBtn.addEventListener("click", captureCameraFrame);
   cancelCameraBtn.addEventListener("click", () => {
     stopCamera();
-    if (previewImg.getAttribute("src")) {
+    if (previewImg && previewImg.getAttribute("src")) {
       showMode("preview");
     } else {
       showMode("empty");

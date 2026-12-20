@@ -26,7 +26,6 @@
         <span class="meta-item">MobileNetV2 · 224×224 RGB</span>
         <span class="meta-divider" aria-hidden="true"></span>
         <span class="meta-item">3 Classes</span>
-        <span class="meta-divider" aria-hidden="true"></span>
         <span class="api-pill" id="api-status" role="status" data-status="checking">
           <span class="api-dot" aria-hidden="true"></span>
           <span id="api-status-text">Checking API</span>
@@ -61,7 +60,7 @@
           </div>
 
           <div class="preview-view" id="preview-view" hidden>
-            <img id="preview-img" alt="Uploaded leaf specimen preview">
+            <div class="preview-stage" id="preview-stage"></div>
             <canvas id="tensor-canvas" width="224" height="224" hidden aria-label="224 by 224 RGB model input preview"></canvas>
             <div class="preview-caption" id="preview-caption">Original Frame</div>
           </div>
@@ -103,7 +102,7 @@
             </svg>
             Use Camera
           </button>
-          <button type="button" id="tensor-toggle-btn" class="btn btn-quiet" aria-pressed="false" disabled>224×224 Input View</button>
+          <button type="button" id="tensor-toggle-btn" class="btn btn-quiet" aria-pressed="false" disabled>224×224 View</button>
           <button type="button" id="clear-btn" class="btn btn-quiet" disabled>Clear</button>
         </div>
 
