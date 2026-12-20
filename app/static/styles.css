@@ -1020,12 +1020,33 @@ progress:indeterminate {
   .plate,
   .ledger,
   .history-panel {
-    padding: 18px;
+    padding: 16px;
+  }
+
+  .plate-frame {
+    min-height: 230px;
+    padding: 16px;
   }
 
   .plate-head h1,
   .verdict-copy h2 {
     font-size: 1.4375rem;
+  }
+
+  .samples-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .sample-btn {
+    width: 100%;
+    padding: 4px 8px 4px 5px;
+    font-size: 0.8125rem;
+  }
+
+  .sample-btn:last-child {
+    grid-column: 1 / -1;
   }
 
   .plate-controls {
