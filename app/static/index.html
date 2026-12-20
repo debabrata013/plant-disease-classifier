@@ -109,15 +109,15 @@
         <div class="samples-bar" aria-labelledby="samples-label">
           <span class="samples-label" id="samples-label">Sample Specimens</span>
           <div class="samples-list">
-            <button type="button" class="sample-btn" data-sample="/samples/sample-healthy.jpg" data-name="Healthy Linden Leaf">
+            <button type="button" class="sample-btn" aria-pressed="false" data-sample="/samples/sample-healthy.jpg" data-name="Healthy Linden Leaf">
               <img src="/samples/sample-healthy.jpg" alt="" width="34" height="34">
               <span>Healthy Linden</span>
             </button>
-            <button type="button" class="sample-btn" data-sample="/samples/sample-powdery.jpg" data-name="Powdery Mildew Leaf">
+            <button type="button" class="sample-btn" aria-pressed="false" data-sample="/samples/sample-powdery.jpg" data-name="Powdery Mildew Leaf">
               <img src="/samples/sample-powdery.jpg" alt="" width="34" height="34">
               <span>Powdery Mildew</span>
             </button>
-            <button type="button" class="sample-btn" data-sample="/samples/sample-rust.jpg" data-name="Soybean Leaf Rust">
+            <button type="button" class="sample-btn" aria-pressed="false" data-sample="/samples/sample-rust.jpg" data-name="Soybean Leaf Rust">
               <img src="/samples/sample-rust.jpg" alt="" width="34" height="34">
               <span>Soybean Rust</span>
             </button>
@@ -132,8 +132,7 @@
             <p class="verdict-summary" id="verdict-summary">Choose a leaf image or test specimen on the left to run three-class classification.</p>
           </div>
           <div class="verdict-score-wrap">
-            <div class="verdict-score" id="verdict-score">—</div>
-            <div class="verdict-badge" id="verdict-badge" hidden></div>
+            <div class="verdict-score" id="verdict-score" hidden></div>
           </div>
         </div>
 

@@ -223,7 +223,7 @@ body {
 .spec-panel {
   background: var(--bg-surface);
   border: 1px solid var(--border-frame);
-  border-radius: var(--radius-sm);
+  border-radius: 0;
   box-shadow: var(--shadow-subtle);
 }
 
@@ -245,9 +245,9 @@ body {
 
 .plate-head h1 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 700;
-  line-height: 1.16;
+  line-height: 1.12;
   letter-spacing: -0.02em;
   max-width: 24ch;
 }
@@ -255,11 +255,9 @@ body {
 .plate-serial {
   font-size: 0.8125rem;
   font-weight: 700;
+  letter-spacing: 0.04em;
   color: var(--ink-secondary);
-  background: var(--bg-plate);
-  border: 1px solid var(--border-subtle);
-  padding: 4px 10px;
-  border-radius: var(--radius-sm);
+  padding: 4px 0;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   flex-shrink: 0;
@@ -351,7 +349,7 @@ body {
 .scan-overlay[hidden],
 .error-banner[hidden],
 .uncertainty-note[hidden],
-.verdict-badge[hidden],
+.verdict-score[hidden],
 .table-scroll[hidden] {
   display: none;
 }
@@ -383,6 +381,7 @@ body {
   border: 1.5px solid var(--accent-brand);
   background: #FFFFFF;
   image-rendering: auto;
+  border-radius: 0;
 }
 
 .preview-caption {
@@ -651,6 +650,12 @@ progress:indeterminate {
   border-color: var(--accent-brand);
 }
 
+.sample-btn[aria-pressed="true"] {
+  background: var(--accent-tint);
+  border-color: var(--accent-brand);
+  color: var(--ink-primary);
+}
+
 .sample-btn img {
   width: 34px;
   height: 34px;
@@ -675,9 +680,9 @@ progress:indeterminate {
 
 .verdict-copy h2 {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 1.625rem;
   font-weight: 700;
-  line-height: 1.16;
+  line-height: 1.18;
   letter-spacing: -0.02em;
 }
 
@@ -801,7 +806,7 @@ progress:indeterminate {
 
 .care-group h3 {
   margin: 0 0 6px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 700;
   color: var(--ink-primary);
 }
@@ -838,7 +843,7 @@ progress:indeterminate {
 
 .panel-head h2 {
   margin: 0;
-  font-size: 1.25rem;
+  font-size: 1.3125rem;
   font-weight: 700;
 }
 
@@ -961,7 +966,7 @@ progress:indeterminate {
 
 .spec-item h3 {
   margin: 0 0 6px;
-  font-size: 0.9375rem;
+  font-size: 1rem;
   font-weight: 700;
 }
 
@@ -1029,25 +1034,24 @@ progress:indeterminate {
     padding: 16px;
   }
 
-  .plate-head h1,
+  .plate-head h1 {
+    font-size: 1.5625rem;
+  }
+
   .verdict-copy h2 {
     font-size: 1.4375rem;
   }
 
   .samples-list {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex;
+    flex-wrap: wrap;
     gap: 8px;
   }
 
   .sample-btn {
-    width: 100%;
-    padding: 4px 8px 4px 5px;
-    font-size: 0.8125rem;
-  }
-
-  .sample-btn:last-child {
-    grid-column: 1 / -1;
+    width: auto;
+    padding: 4px 10px 4px 5px;
+    font-size: 0.875rem;
   }
 
   .plate-controls {
@@ -1084,18 +1088,24 @@ progress:indeterminate {
   .history-table tbody {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 0;
+    border-top: 1px solid var(--border-subtle);
   }
 
   .history-table tr {
     display: grid;
     grid-template-columns: 1fr auto auto;
     gap: 10px 12px;
-    padding: 12px;
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-sm);
-    background: var(--bg-plate);
+    padding: 14px 0;
+    border: 0;
+    border-bottom: 1px solid var(--border-subtle);
+    background: transparent;
     align-items: center;
+  }
+
+  .history-table tr:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
   }
 
   .history-table td {

@@ -30,7 +30,6 @@
   const verdictHeading = document.getElementById("verdict-heading");
   const verdictSummary = document.getElementById("verdict-summary");
   const verdictScore = document.getElementById("verdict-score");
-  const verdictBadge = document.getElementById("verdict-badge");
   const uncertaintyNote = document.getElementById("uncertainty-note");
   const probabilityList = document.getElementById("probability-list");
   const metaSource = document.getElementById("meta-source");
@@ -50,8 +49,11 @@
   let activeObjectUrl = null;
   let previewImg = null;
   let showTensorView = false;
+  let activeSourceCaption = "Original Specimen Frame";
+  let dragDepth = 0;
   let sessionCount = 0;
   const historyItems = [];
+  const sampleButtons = Array.from(document.querySelectorAll(".sample-btn"));
 
   function setError(message) {
     if (!message) {
@@ -86,13 +88,19 @@
     ctx.drawImage(imageEl, 0, 0, 224, 224);
   }
 
+  function setActiveSampleButton(sampleUrl) {
+    sampleButtons.forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(Boolean(sampleUrl && btn.dataset.sample === sampleUrl)));
+    });
+  }
+
   function updatePreviewToggle() {
     tensorToggleBtn.setAttribute("aria-pressed", String(showTensorView));
     previewStage.hidden = showTensorView;
     tensorCanvas.hidden = !showTensorView;
     previewCaption.textContent = showTensorView
       ? "Model Input Frame · 224×224 RGB normalized to [-1, 1]"
-      : "Original Uploaded Frame";
+      : activeSourceCaption;
   }
 
   function resetLedger() {
@@ -100,9 +108,8 @@
     verdictHeading.textContent = "Awaiting Leaf Specimen";
     verdictSummary.textContent =
       "Choose a leaf image or test specimen on the left to run three-class classification.";
-    verdictScore.textContent = "—";
-    verdictBadge.hidden = true;
-    verdictBadge.textContent = "";
+    verdictScore.textContent = "";
+    verdictScore.hidden = true;
     uncertaintyNote.hidden = true;
     metaSource.textContent = "—";
     metaTensor.textContent = "224×224×3 [-1, 1]";
@@ -145,6 +152,8 @@
     previewStage.replaceChildren();
     previewImg = null;
     showTensorView = false;
+    activeSourceCaption = "Original Specimen Frame";
+    setActiveSampleButton(null);
     updatePreviewToggle();
     tensorToggleBtn.disabled = true;
     clearBtn.disabled = true;
@@ -161,13 +170,12 @@
     return "alert";
   }
 
-  function renderPrediction(data, label, previewUrl, recordHistory = true) {
+  function renderPrediction(data, label, previewUrl, sourceCaption, sampleUrl, recordHistory = true) {
     verdictHeader.dataset.state = severityToState(data.severity);
     verdictHeading.textContent = data.display_name;
     verdictSummary.textContent = data.guidance.summary;
+    verdictScore.hidden = false;
     verdictScore.textContent = `${data.confidence_percent.toFixed(1)}%`;
-    verdictBadge.hidden = false;
-    verdictBadge.textContent = data.predicted_class;
     uncertaintyNote.hidden = !data.uncertain;
 
     data.scores.forEach((item) => {
@@ -193,6 +201,8 @@
         id: `#${String(sessionCount).padStart(3, "0")}`,
         label,
         previewUrl,
+        sourceCaption,
+        sampleUrl,
         data,
       };
       historyItems.unshift(entry);
@@ -254,9 +264,16 @@
       reloadBtn.className = "btn btn-quiet btn-compact";
       reloadBtn.textContent = "Inspect";
       reloadBtn.addEventListener("click", () => {
+        activeSourceCaption = entry.sourceCaption;
+        setActiveSampleButton(entry.sampleUrl);
         loadPreviewFromUrl(entry.previewUrl, entry.label);
-        renderPrediction(entry.data, entry.label, entry.previewUrl, false);
-        specimenTag.textContent = entry.id;
+        renderPrediction(entry.data, entry.label, entry.previewUrl, entry.sourceCaption, entry.sampleUrl, false);
+        specimenTag.textContent = `SCAN ${entry.id}`;
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        document.getElementById("main-workspace")?.scrollIntoView({
+          behavior: reduced ? "auto" : "smooth",
+          block: "start",
+        });
       });
       actionTd.appendChild(reloadBtn);
 
@@ -283,12 +300,15 @@
     clearBtn.disabled = false;
   }
 
-  async function inspectBlob(blob, label, persistentUrl = null) {
+  async function inspectBlob(blob, label, sourceCaption = "Uploaded Leaf Frame", persistentUrl = null, sampleUrl = null) {
     setError("");
     if (blob.size > MAX_BYTES) {
       setError("This image exceeds 15 MB. Resize or compress the leaf photo before analyzing.");
       return;
     }
+
+    activeSourceCaption = sourceCaption;
+    setActiveSampleButton(sampleUrl);
 
     let displayUrl = persistentUrl;
     if (!displayUrl) {
@@ -297,12 +317,13 @@
       displayUrl = activeObjectUrl;
     }
 
-    // Create durable small data URL for session history thumbnails
-    let thumbUrl = displayUrl;
-    try {
-      thumbUrl = await createHistoryThumbnail(blob);
-    } catch {
-      thumbUrl = displayUrl;
+    let durableUrl = persistentUrl || displayUrl;
+    if (!persistentUrl) {
+      try {
+        durableUrl = await createDurableDataUrl(blob);
+      } catch {
+        durableUrl = displayUrl;
+      }
     }
 
     loadPreviewFromUrl(displayUrl, label);
@@ -321,7 +342,7 @@
         throw new Error(payload.detail || `Server returned HTTP ${response.status}.`);
       }
 
-      renderPrediction(payload, label, thumbUrl, true);
+      renderPrediction(payload, label, durableUrl, sourceCaption, sampleUrl, true);
       specimenTag.textContent = `SCAN #${String(sessionCount).padStart(3, "0")}`;
     } catch (err) {
       setError(err instanceof Error ? err.message : "Prediction failed. Check your connection and retry.");
@@ -330,23 +351,25 @@
     }
   }
 
-  function createHistoryThumbnail(blob) {
+  function createDurableDataUrl(blob) {
     return new Promise((resolve, reject) => {
       const url = URL.createObjectURL(blob);
       const img = new Image();
       img.onload = () => {
+        const maxSide = 720;
+        const scale = Math.min(1, maxSide / Math.max(img.naturalWidth, img.naturalHeight));
         const canvas = document.createElement("canvas");
-        canvas.width = 96;
-        canvas.height = 96;
+        canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
         const ctx = canvas.getContext("2d");
         if (!ctx) {
           URL.revokeObjectURL(url);
           reject(new Error("Canvas unavailable"));
           return;
         }
-        ctx.drawImage(img, 0, 0, 96, 96);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
         URL.revokeObjectURL(url);
-        resolve(canvas.toDataURL("image/jpeg", 0.82));
+        resolve(canvas.toDataURL("image/jpeg", 0.86));
       };
       img.onerror = () => {
         URL.revokeObjectURL(url);
@@ -356,13 +379,13 @@
     });
   }
 
-  function handleFile(file) {
+  function handleFile(file, sourceCaption = "Uploaded Leaf Frame") {
     if (!file) return;
     if (file.type && !file.type.startsWith("image/")) {
       setError(`Unsupported file "${file.name}". Please choose a JPG, PNG, or WebP leaf photograph.`);
       return;
     }
-    inspectBlob(file, file.name || "leaf-photo.jpg");
+    inspectBlob(file, file.name || "leaf-photo.jpg", sourceCaption);
   }
 
   async function startCamera() {
@@ -404,7 +427,7 @@
           setError("Could not encode captured camera frame.");
           return;
         }
-        inspectBlob(blob, "camera-leaf.jpg");
+        inspectBlob(blob, "camera-leaf.jpg", "Camera Leaf Capture");
       },
       "image/jpeg",
       0.92
@@ -433,7 +456,7 @@
   cameraBtn.addEventListener("click", startCamera);
   cameraFileInput.addEventListener("change", (e) => {
     const file = e.target.files?.[0];
-    if (file) handleFile(file);
+    if (file) handleFile(file, "Camera Leaf Capture");
   });
   captureBtn.addEventListener("click", captureCameraFrame);
   cancelCameraBtn.addEventListener("click", () => {
@@ -460,7 +483,7 @@
     renderHistory();
   });
 
-  document.querySelectorAll(".sample-btn").forEach((btn) => {
+  sampleButtons.forEach((btn) => {
     btn.addEventListener("click", async () => {
       const sampleUrl = btn.dataset.sample;
       const sampleName = btn.dataset.name || "sample-leaf.jpg";
@@ -469,32 +492,41 @@
         const res = await fetch(sampleUrl);
         if (!res.ok) throw new Error("Sample photo could not be loaded.");
         const blob = await res.blob();
-        inspectBlob(blob, sampleName, sampleUrl);
+        inspectBlob(blob, sampleName, `Sample Specimen · ${sampleName}`, sampleUrl, sampleUrl);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Failed to load sample leaf.");
       }
     });
   });
 
-  ["dragenter", "dragover"].forEach((ev) => {
-    dropZone.addEventListener(ev, (e) => {
-      e.preventDefault();
-      e.stopPropagation();
-      dropZone.classList.add("drag-active");
-    });
+  dropZone.addEventListener("dragenter", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dragDepth += 1;
+    dropZone.classList.add("drag-active");
   });
 
-  ["dragleave", "drop"].forEach((ev) => {
-    dropZone.addEventListener(ev, (e) => {
-      e.preventDefault();
-      e.stopPropagation();
+  dropZone.addEventListener("dragover", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  });
+
+  dropZone.addEventListener("dragleave", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dragDepth = Math.max(0, dragDepth - 1);
+    if (dragDepth === 0) {
       dropZone.classList.remove("drag-active");
-    });
+    }
   });
 
   dropZone.addEventListener("drop", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    dragDepth = 0;
+    dropZone.classList.remove("drag-active");
     const file = e.dataTransfer?.files?.[0];
-    if (file) handleFile(file);
+    if (file) handleFile(file, "Dropped Leaf Frame");
   });
 
   window.addEventListener("paste", (e) => {
@@ -504,7 +536,7 @@
       if (item.type.startsWith("image/")) {
         const file = item.getAsFile();
         if (file) {
-          handleFile(file);
+          handleFile(file, "Clipboard Leaf Paste");
           break;
         }
       }
